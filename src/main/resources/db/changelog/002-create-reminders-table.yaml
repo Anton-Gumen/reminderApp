@@ -1,0 +1,74 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-reminders-table
+      author: Anton-Gumen
+      changes:
+        - createTable:
+            tableName: reminders
+            remarks: "Таблица напоминаний"
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  remarks: "Первичный ключ"
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: title
+                  type: varchar(255)
+                  remarks: "Заголовок напоминания"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: description
+                  type: varchar(4096)
+                  remarks: "Подробное описание напоминания"
+
+              - column:
+                  name: remind_time
+                  type: timestamp
+                  remarks: "Время, когда нужно напомнить"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: bigint
+                  remarks: "Внешний ключ к таблице users"
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_reminders_user
+                    references: users(id)
+                    deleteCascade: true
+
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  remarks: "Дата и время создания"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  remarks: "Дата и время последнего обновления"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: status
+                  type: varchar(50)
+                  defaultValue: "ACTIVE"
+                  remarks: "Статус напоминания: ACTIVE, SENT, CANCELLED"
+                  constraints:
+                    nullable: false
+
+      rollback:
+        - dropTable:
+            tableName: reminders

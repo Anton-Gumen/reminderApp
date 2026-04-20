@@ -1,0 +1,72 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-users-table
+      author: Anton-Gumen
+      changes:
+        - createTable:
+            tableName: users
+            remarks: "Таблица пользователей системы"
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  remarks: "Первичный ключ"
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: username
+                  type: varchar(255)
+                  remarks: "Имя пользователя (уникальное)"
+                  constraints:
+                    unique: true
+                    nullable: false
+
+              - column:
+                  name: email
+                  type: varchar(255)
+                  remarks: "Email пользователя"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: password
+                  type: varchar(255)
+                  remarks: "Хеш пароля"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: telegram_username
+                  type: varchar(255)
+                  remarks: "Telegram username (опционально)"
+
+              - column:
+                  name: enabled
+                  type: boolean
+                  defaultValueBoolean: true
+                  remarks: "Активен ли пользователь"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  remarks: "Дата и время создания"
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  remarks: "Дата и время последнего обновления"
+                  constraints:
+                    nullable: false
+
+      rollback:
+        - dropTable:
+            tableName: users

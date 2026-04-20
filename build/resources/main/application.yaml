@@ -1,0 +1,160 @@
+spring:
+  application:
+    name: reminder
+
+  # Настройки PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5433/postgres
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:05101993}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  # Настройки JPA/Hibernate
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        show_sql: false
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+    open-in-view: false
+
+  # Настройки Liquibase
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+    drop-first: false
+    default-schema: public
+
+  # Настройки почты (SMTP)
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:your-email@gmail.com}
+    password: ${SMTP_PASSWORD:your-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  # Настройки Security
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-secret}
+            scope:
+              - email
+              - profile
+            redirect-uri: ${BASE_URL:http://localhost:8080}/login/oauth2/code/google
+            client-name: Google
+          github:
+            client-id: ${GITHUB_CLIENT_ID:your-github-client-id}
+            client-secret: ${GITHUB_CLIENT_SECRET:your-github-secret}
+            scope:
+              - user:email
+              - read:user
+            redirect-uri: ${BASE_URL:http://localhost:8080}/login/oauth2/code/github
+            client-name: GitHub
+        provider:
+          google:
+            authorization-uri: https://accounts.google.com/o/oauth2/auth
+            token-uri: https://oauth2.googleapis.com/token
+            user-info-uri: https://www.googleapis.com/oauth2/v3/userinfo
+            user-name-attribute: sub
+          github:
+            authorization-uri: https://github.com/login/oauth/authorize
+            token-uri: https://github.com/login/oauth/access_token
+            user-info-uri: https://api.github.com/user
+            user-name-attribute: id
+
+# JWT настройки
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration: 86400000 # 24 часа в миллисекундах
+  refresh-expiration: 604800000 # 7 дней
+
+# Параметры пагинации
+pagination:
+  default-page-size: 20
+  max-page-size: 100
+  default-sort-by: remindTime
+  default-sort-direction: ASC
+
+# Telegram Bot настройки
+telegram:
+  bot:
+    name: ${TELEGRAM_BOT_NAME:ReminderBot}
+    token: ${TELEGRAM_BOT_TOKEN:your-bot-token}
+    api-url: https://api.telegram.org/bot
+    webhook-url: ${BASE_URL:http://localhost:8080}/api/v1/telegram/webhook
+
+# Настройки уведомлений
+notification:
+  email:
+    enabled: true
+    from: ${SMTP_USERNAME:noreply@reminder.com}
+    subject-prefix: "[Reminder App]"
+  telegram:
+    enabled: true
+    max-retries: 3
+    retry-delay: 5000
+
+# Настройки планировщика
+scheduler:
+  notification:
+    cron: "0 * * * * ?" # Каждую минуту
+    enabled: true
+    batch-size: 50
+
+# Логирование
+logging:
+  level:
+    com.reminder: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
+    org.quartz: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/reminder-app.log
+  logback:
+    rollingpolicy:
+      max-history: 30
+      max-file-size: 10MB
+
+# Management (Actuator)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
