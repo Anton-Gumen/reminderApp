@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-indexes
+      author: Anton-Gumen
+      changes:
+        # Индекс на remind_time для быстрого поиска по времени
+        - createIndex:
+            indexName: idx_reminders_remind_time
+            tableName: reminders
+            columns:
+              - column:
+                  name: remind_time
+            remarks: "Индекс для быстрого поиска напоминаний по времени"
+
+        # Составной индекс на user_id + remind_time для фильтрации
+        - createIndex:
+            indexName: idx_reminders_user_remind_time
+            tableName: reminders
+            columns:
+              - column:
+                  name: user_id
+              - column:
+                  name: remind_time
+            remarks: "Составной индекс для фильтрации напоминаний пользователя по времени"
+
+        # Индекс на title для поиска по заголовку
+        - createIndex:
+            indexName: idx_reminders_title
+            tableName: reminders
+            columns:
+              - column:
+                  name: title
+            remarks: "Индекс для быстрого поиска напоминаний по заголовку"
+
+      rollback:
+        - dropIndex:
+            indexName: idx_reminders_remind_time
+            tableName: reminders
+        - dropIndex:
+            indexName: idx_reminders_user_remind_time
+            tableName: reminders
+        - dropIndex:
+            indexName: idx_reminders_title
+            tableName: reminders

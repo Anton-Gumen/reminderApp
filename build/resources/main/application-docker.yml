@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/reminder_db}
+    username: ${DB_USERNAME:reminder_user}
+    password: ${DB_PASSWORD:reminder_password}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+
+  liquibase:
+    enabled: true
+
+logging:
+  level:
+    com.reminder: INFO
+    org.springframework: WARN
+
+server:
+  compression:
+    enabled: true

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.reminder.notification.EmailServiceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-04-06T06:25:56.860Z" hostname="DESKTOP-OA3K275" time="0.646">
+  <properties/>
+  <testcase name="sendReminderNotification_SendsEmail()" classname="com.example.reminder.notification.EmailServiceTest" time="0.634"/>
+  <testcase name="sendReminderNotification_InvalidEmail_DoesNotSend()" classname="com.example.reminder.notification.EmailServiceTest" time="0.005"/>
+  <testcase name="sendReminderNotification_EmptyEmail_DoesNotSend()" classname="com.example.reminder.notification.EmailServiceTest" time="0.004"/>
+  <system-out><![CDATA[2026-04-06 09:25:57 - Email notification sent to: test@example.com
+2026-04-06 09:25:57 - Cannot send email: recipient email is null or empty
+2026-04-06 09:25:57 - Cannot send email: recipient email is null or empty
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
